@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Isha Vastra • Colombo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,400&family=Work+Sans:wght@400;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #f9f3eb;
+    --brown: #66483b;
+    --gold: #755a33;
+    --gold-text: #785c35;
+    --ink: #1d1b17;
+    --muted: #504440;
+    --line: #d4c3bd;
+    --card: #f3ede5;
+    --white: #ffffff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--bg); color: var(--ink); font-family: 'Work Sans', sans-serif; -webkit-font-smoothing: antialiased; }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; text-decoration: none; }
+  .wrap { width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+  .serif { font-family: 'Playfair Display', serif; font-weight: 400; }
+  .eyebrow { font-size: 11px; letter-spacing: 1.1px; text-transform: uppercase; font-weight: 600; color: var(--gold-text); }
+  .section { position: relative; overflow: hidden; }
+
+  /* Placeholder for photos (Figma image assets are not embedded) */
+  .ph { background: linear-gradient(160deg, #e8d7bf 0%, #cdb493 45%, #9c7e5f 100%); position: relative; }
+  .ph::after { content: attr(data-label); position: absolute; left: 12px; bottom: 12px; right: 12px; font-size: 11px; color: rgba(255,255,255,.85); letter-spacing: .5px; }
+
+  /* Buttons */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 14px 32px; border-radius: 2px; font-size: 11px; font-weight: 600; letter-spacing: 1.1px; text-transform: uppercase; cursor: pointer; border: 1px solid transparent; transition: .2s; font-family: inherit; }
+  .btn-dark { background: var(--brown); color: #fff; box-shadow: 0 8px 24px -4px rgba(102,72,59,.25); }
+  .btn-dark:hover { background: #553b30; }
+  .btn-ghost { background: rgba(255,248,240,.5); border-color: var(--line); color: var(--ink); backdrop-filter: blur(4px); }
+  .btn-ghost:hover { border-color: var(--brown); }
+
+  /* ===== 1. HERO ===== */
+  .hero { padding: 96px 0; }
+  .hero-glow1 { position: absolute; width: 550px; height: 550px; right: -40px; top: -128px; background: rgba(255,221,179,.4); filter: blur(140px); border-radius: 12px; pointer-events: none; }
+  .hero-glow2 { position: absolute; width: 420px; height: 420px; left: 40px; bottom: 0; background: rgba(255,219,204,.3); filter: blur(120px); border-radius: 12px; pointer-events: none; }
+  .hero-grid { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0,1fr)); gap: 32px; align-items: center; }
+  .hero-left { grid-column: 1 / span 7; padding-right: 32px; }
+  .hero-right { grid-column: 8 / span 5; position: relative; height: 575px; display: flex; justify-content: center; }
+  .pill { display: inline-flex; align-items: center; gap: 8px; background: rgba(253,215,166,.6); border: 1px solid rgba(117,90,51,.2); border-radius: 12px; padding: 7px 13px; box-shadow: 0 1px 2px rgba(0,0,0,.05); margin-bottom: 24px; }
+  .pill .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
+  .pill span { font-size: 11px; letter-spacing: 1.1px; text-transform: uppercase; font-weight: 600; color: var(--gold-text); }
+  .brand { font-family: 'Playfair Display', serif; font-size: 18px; letter-spacing: 3.6px; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+  .h1 { font-family: 'Playfair Display', serif; font-size: 56px; line-height: 68px; letter-spacing: -1.12px; color: var(--ink); }
+  .h1 em { display: block; color: #66483b; }
+  .hero-p { max-width: 576px; font-size: 16px; line-height: 26px; color: var(--muted); margin: 16px 0 40px; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; margin-bottom: 56px; }
+  .trust { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; border-top: 1px solid rgba(212,195,189,.4); padding-top: 33px; }
+  .trust-item { display: flex; gap: 12px; align-items: flex-start; }
+  .trust-icon { width: 40px; height: 40px; border-radius: 12px; background: var(--card); box-shadow: 0 1px 1px rgba(0,0,0,.05); display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--gold); font-size: 16px; }
+  .trust-item h4 { font-size: 11px; letter-spacing: .55px; text-transform: uppercase; font-weight: 600; margin-top: 5px; }
+  .trust-item p { font-size: 12px; line-height: 18px; color: var(--muted); }
+  .hero-frame { position: relative; width: 100%; max-width: 460px; aspect-ratio: 4 / 5; border-radius: 8px; overflow: hidden; box-shadow: 0 24px 50px -12px rgba(41,36,33,.18); margin-left: 17px; }
+  .hero-frame .ph { position: absolute; inset: 0; }
+  .hero-accent { position: absolute; left: -24px; bottom: -24px; width: 128px; height: 128px; border: 1px solid rgba(117,90,51,.3); border-radius: 12px; }
+  .hero-tag { position: absolute; left: 20px; right: 20px; bottom: 20px; background: rgba(255,248,240,.9); border: 1px solid rgba(255,221,179,.4); padding: 17px; display: flex; justify-content: space-between; align-items: center; gap: 12px; backdrop-filter: blur(12px); z-index: 2; }
+  .hero-tag small { display: block; font-size: 10px; letter-spacing: 1px; text-transform: uppercase; color: var(--gold); }
+  .hero-tag h3 { font-family: 'Playfair Display', serif; font-weight: 400; font-size: 18px; }
+  .price { background: #ede7df; color: var(--brown); font-size: 11px; font-weight: 600; letter-spacing: 1.5px; padding: 4px 8px; }
+
+  /* Section headers */
+  .sec-head { text-align: center; max-width: 672px; margin: 0 auto 56px; }
+  .sec-head h2 { font-family: 'Playfair Display', serif; font-weight: 400; font-size: 40px; line-height: 48px; margin: 8px 0; }
+  .sec-head p { font-size: 16px; line-height: 26px; color: var(--muted); }
+
+  /* ===== 2. ABOUT ===== */
+  .about { padding: 96px 0; }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+  .about-text h2 { font-family: 'Playfair Display', serif; font-weight: 400; font-size: 40px; line-height: 48px; margin: 8px 0 16px; }
+  .about-text h3 { font-family: 'Playfair Display', serif; font-style: italic; font-weight: 400; font-size: 20px; color: var(--brown); margin-bottom: 24px; }
+  .about-text p { font-size: 16px; line-height: 26px; color: var(--muted); margin-bottom: 16px; }
+  .link { display: inline-flex; gap: 10px; align-items: center; font-size: 11px; font-weight: 600; letter-spacing: 1.1px; text-transform: uppercase; color: var(--brown); border-bottom: 1px solid var(--brown); padding-bottom: 4px; margin: 8px 0 32px; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; border-top: 1px solid rgba(212,195,189,.4); padding-top: 24px; }
+  .stats .num { font-family: 'Playfair Display', serif; font-size: 28px; color: var(--brown); }
+  .stats .lbl { font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
+  .about-img { position: relative; height: 512px; }
+  .about-img .main { position: absolute; left: 0; top: 0; width: 384px; height: 512px; }
+  .about-img .detail { position: absolute; right: 0; top: 0; width: 184px; height: 488px; }
+  .about-img .detail .ph { height: 270px; position: absolute; top: 166px; left: 0; right: 0; border: 2px solid var(--white); box-shadow: 0 24px 50px -12px rgba(41,36,33,.18); }
+  .about-img .stamp { position: absolute; left: 0; right: 0; bottom: 0; background: var(--white); box-shadow: 0 4px 16px rgba(0,0,0,.08); padding: 11px 12px; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--brown); }
+  .about-img .badge { position: absolute; left: 16px; top: 16px; background: rgba(255,248,240,.9); padding: 9px 13px; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--ink); z-index: 2; }
+
+  /* ===== 3. COLLECTIONS ===== */
+  .collections { padding: 96px 0; }
+  .coll-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 24px; }
+  .card { position: relative; overflow: hidden; border-radius: 4px; min-height: 360px; color: #fff; }
+  .card .ph { position: absolute; inset: 0; }
+  .card .shade { position: absolute; inset: 0; background: linear-gradient(to top, rgba(29,27,23,.85) 0%, rgba(29,27,23,.2) 55%, rgba(29,27,23,0) 100%); }
+  .card .body { position: absolute; left: 0; right: 0; bottom: 0; padding: 32px; }
+  .card .kicker { font-size: 11px; letter-spacing: 1.1px; text-transform: uppercase; opacity: .9; }
+  .card h3 { font-family: 'Playfair Display', serif; font-weight: 400; font-size: 32px; margin: 8px 0; }
+  .card p { font-size: 14px; line-height: 22px; opacity: .92; max-width: 440px; }
+  .card .link { color: #fff; border-color: #fff; margin: 14px 0 0; }
+  .c1 { grid-column: span 7; min-height: 945px; }
+  .c2 { grid-column: span 5; min-height: 618px; margin-top: 164px; }
+  .c3 { grid-column: span 4; min-height: 487px; margin-top: 0; }
+  .c4 { grid-column: span 4; min-height: 487px; }
+  .c5 { grid-column: span 4; min-height: 487px; }
+
+  /* ===== 4. WHY CHOOSE US ===== */
+  .why { padding: 96px 0; background: #f3ede5; }
+  .benefits { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
+  .benefit { padding: 33px; border-right: 1px solid rgba(212,195,189,.5); }
+  .benefit:last-child { border-right: 0; }
+  .benefit .ic { width: 56px; height: 56px; border-radius: 50%; background: var(--white); display: flex; align-items: center; justify-content: center; color: var(--gold); font-size: 22px; box-shadow: 0 1px 2px rgba(0,0,0,.06); margin-bottom: 24px; }
+  .benefit h3 { font-family: 'Playfair Display', serif; font-weight: 400; font-size: 22px; line-height: 28px; margin-bottom: 12px; }
+  .benefit p { font-size: 14px; line-height: 22px; color: var(--muted); }
+
+  /* ===== 5. FEATURED PRODUCTS ===== */
+  .featured { padding: 96px 0; }
+  .feat-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: 48px; }
+  .feat-head h2 { font-family: 'Playfair Display', serif; font-weight: 400; font-size: 40px; line-height: 48px; margin: 8px 0; }
+  .feat-head p { font-size: 16px; color: var(--muted); }
+  .tabs { display: flex; gap: 6px; background: #ede7df; border-radius: 4px; padding: 5px; flex-wrap: wrap; }
+  .tab { background: transparent; border: 0; padding: 8px 16px; font-family: inherit; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; font-weight: 600; color: var(--muted); cursor: pointer; border-radius: 2px; }
+  .tab.active { background: var(--white); color: var(--brown); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+  .products { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+  .product { background: var(--white); border-radius: 2px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+  .product .img { position: relative; height: 376px; }
+  .product .img .ph { position: absolute; inset: 0; }
+  .product .tag { position: absolute; left: 12px; top: 12px; background: rgba(255,248,240,.92); padding: 6px 10px; font-size: 10px; letter-spacing: 1px; text-transform: uppercase; color: var(--brown); font-weight: 600; z-index: 2; }
+  .product .wish { position: absolute; right: 12px; top: 12px; width: 32px; height: 32px; border-radius: 50%; background: rgba(255,255,255,.9); display: flex; align-items: center; justify-content: center; color: var(--brown); font-size: 14px; z-index: 2; border: 0; cursor: pointer; }
+  .product .info { padding: 20px; }
+  .product .chips { display: flex; gap: 8px; margin-bottom: 10px; }
+  .product .chips i { width: 12px; height: 12px; border-radius: 50%; border: 1px solid rgba(0,0,0,.1); display: block; }
+  .product h3 { font-family: 'Playfair Display', serif; font-weight: 400; font-size: 20px; line-height: 26px; margin-bottom: 8px; }
+  .product p { font-size: 13px; line-height: 18px; color: var(--muted); height: 36px; overflow: hidden; }
+  .product .row { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; border-top: 1px solid rgba(212,195,189,.4); padding-top: 16px; }
+  .product .row strong { display: block; font-size: 15px; color: var(--brown); }
+  .product .row small { font-size: 10px; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
+  .product .btn { padding: 10px 14px; font-size: 10px; }
+
+  /* ===== 6. REVIEWS ===== */
+  .reviews { padding: 96px 0; background: #f3ede5; }
+  .review-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .review { background: var(--white); padding: 33px; border-radius: 2px; box-shadow: 0 1px 3px rgba(0,0,0,.05); position: relative; display: flex; flex-direction: column; min-height: 274px; }
+  .stars { color: var(--gold); letter-spacing: 3px; font-size: 14px; }
+  .review blockquote { font-family: 'Playfair Display', serif; font-style: italic; font-size: 17px; line-height: 26px; color: var(--ink); margin: 16px 0 auto; }
+  .review .by { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(212,195,189,.4); padding-top: 16px; margin-top: 24px; }
+  .review .by strong { display: block; font-size: 13px; }
+  .review .by small { font-size: 11px; color: var(--muted); }
+  .review .pill-s { background: #ede7df; color: var(--brown); font-size: 10px; letter-spacing: 1px; text-transform: uppercase; padding: 5px 10px; }
+  .review .quote { position: absolute; right: 33px; top: 12px; font-family: 'Playfair Display', serif; font-size: 64px; color: rgba(117,90,51,.2); line-height: 1; }
+
+  /* ===== 7. CONTACT ===== */
+  .contact { padding: 96px 0; }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+  .contact-left h2 { font-family: 'Playfair Display', serif; font-weight: 400; font-size: 40px; line-height: 48px; margin: 8px 0; }
+  .contact-left h3 { font-family: 'Playfair Display', serif; font-style: italic; font-weight: 400; font-size: 20px; color: var(--brown); margin-bottom: 16px; }
+  .contact-left > p { font-size: 16px; line-height: 26px; color: var(--muted); margin-bottom: 32px; }
+  .detail-row { display: flex; gap: 16px; align-items: center; margin-bottom: 24px; }
+  .detail-row .ic { width: 40px; height: 40px; border-radius: 50%; background: var(--card); display: flex; align-items: center; justify-content: center; color: var(--gold); flex-shrink: 0; }
+  .detail-row small { display: block; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
+  .detail-row a, .detail-row span.v { font-size: 15px; color: var(--ink); }
+  .wa { margin-top: 8px; background: #25d366; color: #fff; box-shadow: 0 8px 24px -4px rgba(37,211,102,.3); }
+  .wa:hover { background: #1fb858; }
+  .form-card { background: var(--white); padding: 41px; box-shadow: 0 24px 50px -12px rgba(41,36,33,.12); border-radius: 2px; }
+  .form-card h3 { font-family: 'Playfair Display', serif; font-weight: 400; font-size: 26px; margin-bottom: 8px; }
+  .form-card .sub { font-size: 14px; color: var(--muted); margin-bottom: 28px; }
+  .field { margin-bottom: 24px; }
+  .field label { display: block; font-size: 11px; letter-spacing: 1.1px; text-transform: uppercase; font-weight: 600; color: var(--gold-text); margin-bottom: 8px; }
+  .field input { width: 100%; height: 48px; padding: 0 16px; border: 1px solid var(--line); background: var(--bg); font-family: inherit; font-size: 14px; color: var(--ink); border-radius: 2px; outline: none; }
+  .field input:focus { border-color: var(--brown); background: var(--white); }
+  .field input::placeholder { color: #9b8f88; }
+  .form-card .btn { width: 100%; margin-top: 8px; }
+  .form-card .btn:disabled { opacity: .6; cursor: not-allowed; }
+  .msg { margin-top: 16px; font-size: 14px; padding: 12px 14px; border-radius: 2px; display: none; }
+  .msg.ok { display: block; background: #e8f3ea; color: #2f5d3a; }
+  .msg.err { display: block; background: #f8e7e4; color: #8a2f25; }
+
+  /* ===== FOOTER-LIKE SPACING (only what Figma contains) ===== */
+  .bottom-pad { height: 40px; }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 1100px) {
+    .products { grid-template-columns: repeat(2, 1fr); }
+    .benefits { grid-template-columns: repeat(2, 1fr); }
+    .benefit:nth-child(2) { border-right: 0; }
+    .benefit:nth-child(-n+2) { border-bottom: 1px solid rgba(212,195,189,.5); }
+  }
+  @media (max-width: 900px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-left, .hero-right { grid-column: auto; padding-right: 0; }
+    .hero-right { height: auto; margin-top: 48px; }
+    .h1 { font-size: 42px; line-height: 52px; }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 48px; }
+    .about-img { height: 460px; }
+    .coll-grid { grid-template-columns: 1fr; }
+    .c1, .c2, .c3, .c4, .c5 { grid-column: auto; min-height: 380px; margin-top: 0; }
+    .review-grid { grid-template-columns: 1fr; }
+    .sec-head h2, .about-text h2, .feat-head h2, .contact-left h2 { font-size: 32px; line-height: 40px; }
+  }
+  @media (max-width: 600px) {
+    .hero, .about, .collections, .why, .featured, .reviews, .contact { padding: 64px 0; }
+    .trust { grid-template-columns: 1fr; }
+    .products { grid-template-columns: 1fr; }
+    .benefits { grid-template-columns: 1fr; }
+    .benefit { border-right: 0; border-bottom: 1px solid rgba(212,195,189,.5); }
+    .benefit:last-child { border-bottom: 0; }
+    .h1 { font-size: 34px; line-height: 42px; }
+    .about-img { height: 380px; }
+    .about-img .main { width: 70%; height: 380px; }
+    .about-img .detail { display: none; }
+    .form-card { padding: 24px; }
+    .wrap { padding: 0 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== 1. HERO SECTION ===== -->
+<section class="section hero">
+  <div class="hero-glow1"></div>
+  <div class="hero-glow2"></div>
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-left">
+        <div class="pill"><div class="dot"></div><span>Elegance in Every Drape</span></div>
+        <div class="brand">Isha Vastra • Colombo</div>
+        <h1 class="h1 serif">Where Tradition Meets<em>Timeless Elegance.</em></h1>
+        <p class="hero-p">Discover the beauty of handloom sarees that celebrate femininity, grace and the timeless art of ceremonial dressing. Each drape is woven with pure heritage silk and authentic gold zari threads.</p>
+        <div class="ctas">
+          <a href="#collections" class="btn btn-dark">Shop Now &rarr;</a>
+          <a href="#collections" class="btn btn-ghost">Explore Collections</a>
+        </div>
+        <div class="trust">
+          <div class="trust-item">
+            <div class="trust-icon">&#10003;</div>
+            <div><h4>Handloom Certified</h4><p>Pure Silk Mark guarantee</p></div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-icon">&#9992;</div>
+            <div><h4>Worldwide Delivery</h4><p>Insured global courier</p></div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-icon">&#10038;</div>
+            <div><h4>Artisanal Weaves</h4><p>Slow-crafted heritage masterwork</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="hero-accent"></div>
+        <div class="hero-frame">
+          <div class="ph" data-label="Model in champagne gold tissue silk saree"></div>
+          <div class="hero-tag">
+            <div>
+              <small>Atelier Signature</small>
+              <h3>Champagne Gold Tissue Silk</h3>
+            </div>
+            <div class="price">LKR 54,000</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 2. ABOUT US SECTION ===== -->
+<section class="section about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-text">
+        <div class="eyebrow">About Us</div>
+        <h2 class="serif">A Love for Sarees.<br>A Passion for Elegance.</h2>
+        <h3>Bringing timeless beauty and traditional charm into every wardrobe.</h3>
+        <p>Isha Vastra was born from a deep love for the sarees our grandmothers wore: pure silks, hand-loomed borders and zari that catches the light. We bring those pieces to modern women who want to honour their heritage.</p>
+        <p>Every saree is chosen by hand, sourced directly from weavers, and checked for quality before it reaches you.</p>
+        <a href="#about" class="link">Discover Our Story &rarr;</a>
+        <div class="stats">
+          <div><div class="num">5,000+</div><div class="lbl">Sarees Curated</div></div>
+          <div><div class="num">100%</div><div class="lbl">Pure Silk &amp; Handloom</div></div>
+          <div><div class="num">12+</div><div class="lbl">Countries Served</div></div>
+        </div>
+      </div>
+      <div class="about-img">
+        <div class="main">
+          <div class="badge">Artisan Handloom</div>
+          <div class="ph" style="position:absolute;inset:0" data-label="Artisan handloom pure silk saree drape detail"></div>
+        </div>
+        <div class="detail">
+          <div class="ph" data-label="Close-up of zari embroidery"></div>
+          <div class="stamp">Hand-pleated &amp; finished in Colombo</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 3. OUR COLLECTIONS SECTION ===== -->
+<section class="section collections" id="collections">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Our Collections</div>
+      <h2 class="serif">Find the Saree That Tells Your Story</h2>
+      <p>Explore our collections, from heritage weaves to contemporary designer pieces.</p>
+    </div>
+    <div class="coll-grid">
+      <article class="card c1">
+        <div class="ph" data-label="Traditional handloom saree collection"></div>
+        <div class="shade"></div>
+        <div class="body">
+          <div class="kicker">Heritage Archive &bull; 42 Styles</div>
+          <h3>Traditional Sarees</h3>
+          <p>Timeless handloom heritage weaves and pure zari temple borders steeped in cultural provenance.</p>
+          <a href="#" class="link">Explore &rarr;</a>
+        </div>
+      </article>
+      <article class="card c2">
+        <div class="ph" data-label="Pure mulberry silk sarees"></div>
+        <div class="shade"></div>
+        <div class="body">
+          <div class="kicker">Pure Mulberry Silk &bull; 28 Styles</div>
+          <h3>Silk Sarees</h3>
+          <p>Lustrous pure silks woven with intricate gold and silver threadwork.</p>
+          <a href="#" class="link">Explore &rarr;</a>
+        </div>
+      </article>
+      <article class="card c3">
+        <div class="ph" data-label="Casual and everyday organza sarees"></div>
+        <div class="shade"></div>
+        <div class="body">
+          <div class="kicker">Lightweight Drapes &bull; 18 Styles</div>
+          <h3>Casual &amp; Everyday</h3>
+          <p>Lightweight, breathable drapes designed for effortless day-long poise.</p>
+          <a href="#" class="link">Explore &rarr;</a>
+        </div>
+      </article>
+      <article class="card c4">
+        <div class="ph" data-label="Party wear and festive sarees"></div>
+        <div class="shade"></div>
+        <div class="body">
+          <div class="kicker">Evening Gala &bull; 34 Styles</div>
+          <h3>Party Wear Sarees</h3>
+          <p>Subtle shimmer, glistening sequins, and refined celebratory silhouettes.</p>
+          <a href="#" class="link">Explore &rarr;</a>
+        </div>
+      </article>
+      <article class="card c5">
+        <div class="ph" data-label="Bespoke designer sarees"></div>
+        <div class="shade"></div>
+        <div class="body">
+          <div class="kicker">Couture Edit &bull; 15 Styles</div>
+          <h3>Designer Sarees</h3>
+          <p>Contemporary silhouettes meeting bespoke heritage craftsmanship.</p>
+          <a href="#" class="link">Explore &rarr;</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 4. WHY CHOOSE US SECTION ===== -->
+<section class="section why">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Why Choose Us</div>
+      <h2 class="serif">The Isha Vastra Promise</h2>
+      <p>Every piece is selected, checked and delivered with care.</p>
+    </div>
+    <div class="benefits">
+      <div class="benefit">
+        <div class="ic">&#9733;</div>
+        <h3>Beautifully Selected Styles</h3>
+        <p>Each saree is chosen for its craftsmanship, drape and finish.</p>
+      </div>
+      <div class="benefit">
+        <div class="ic">&#9788;</div>
+        <h3>Styles for Every Occasion</h3>
+        <p>From everyday wear to weddings and festive gatherings.</p>
+      </div>
+      <div class="benefit">
+        <div class="ic">&#9995;</div>
+        <h3>A Personal Shopping Experience</h3>
+        <p>Our stylists help you find the right fabric, colour and fit.</p>
+      </div>
+      <div class="benefit">
+        <div class="ic">&#10047;</div>
+        <h3>Elegance for Every Woman</h3>
+        <p>Sarees that flatter every figure, height and personal style.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 5. FEATURED PRODUCTS SECTION ===== -->
+<section class="section featured">
+  <div class="wrap">
+    <div class="feat-head">
+      <div>
+        <div class="eyebrow">Featured Products</div>
+        <h2 class="serif">Curated for the Season</h2>
+        <p>A selection of our most loved drapes.</p>
+      </div>
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-filter="all">All</button>
+        <button class="tab" data-filter="silk">Silk</button>
+        <button class="tab" data-filter="festive">Festive</button>
+        <button class="tab" data-filter="designer">Designer</button>
+      </div>
+    </div>
+
+    <div class="products">
+      <article class="product" data-cat="silk">
+        <div class="img">
+          <div class="ph" style="position:absolute;inset:0" data-label="Kanchipuram brocade silk saree in deep crimson"></div>
+          <span class="tag">Bestseller</span>
+          <button class="wish" aria-label="Add to wishlist">&#9825;</button>
+        </div>
+        <div class="info">
+          <div class="chips"><i style="background:#8b1e2d"></i><i style="background:#d4af37"></i></div>
+          <h3>Kanchipuram Brocade Silk Saree</h3>
+          <p>Authentic mulberry silk adorned with pure handloom paisley zari korvai borders.</p>
+          <div class="row">
+            <div><small>Price</small><strong>LKR 48,000</strong></div>
+            <a href="#contact" class="btn btn-dark">Enquire</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="product" data-cat="festive">
+        <div class="img">
+          <div class="ph" style="position:absolute;inset:0" data-label="Champagne golden tissue silk saree"></div>
+          <span class="tag">New Arrival</span>
+          <button class="wish" aria-label="Add to wishlist">&#9825;</button>
+        </div>
+        <div class="info">
+          <div class="chips"><i style="background:#e6d2a6"></i><i style="background:#b08d57"></i></div>
+          <h3>Champagne Golden Tissue Silk</h3>
+          <p>Luminous metallic tissue silk with delicate floral creepers and matching blouse fabric.</p>
+          <div class="row">
+            <div><small>Price</small><strong>LKR 54,000</strong></div>
+            <a href="#contact" class="btn btn-dark">Enquire</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="product" data-cat="designer">
+        <div class="img">
+          <div class="ph" style="position:absolute;inset:0" data-label="Charcoal organza contemporary drape"></div>
+          <span class="tag">Designer</span>
+          <button class="wish" aria-label="Add to wishlist">&#9825;</button>
+        </div>
+        <div class="info">
+          <div class="chips"><i style="background:#3d3d42"></i><i style="background:#9a9aa3"></i></div>
+          <h3>Charcoal Contemporary Drape</h3>
+          <p>Crisp, ethereal organza finished with delicate gunmetal sheen and minimal detail.</p>
+          <div class="row">
+            <div><small>Price</small><strong>LKR 26,500</strong></div>
+            <a href="#contact" class="btn btn-dark">Enquire</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="product" data-cat="festive">
+        <div class="img">
+          <div class="ph" style="position:absolute;inset:0" data-label="Blush pastel sequined festive saree"></div>
+          <span class="tag">Festive</span>
+          <button class="wish" aria-label="Add to wishlist">&#9825;</button>
+        </div>
+        <div class="info">
+          <div class="chips"><i style="background:#f1c6c6"></i><i style="background:#e9d9cf"></i></div>
+          <h3>Blush Pastel Festive Saree</h3>
+          <p>Hand-embroidered tonal sequins and pearl accents along a featherlight georgette.</p>
+          <div class="row">
+            <div><small>Price</small><strong>LKR 32,000</strong></div>
+            <a href="#contact" class="btn btn-dark">Enquire</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 6. CUSTOMER REVIEWS SECTION ===== -->
+<section class="section reviews">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Customer Reviews</div>
+      <h2 class="serif">Words From Our Clients</h2>
+      <p>Stories from women who wore their Isha Vastra saree to remember a moment.</p>
+    </div>
+    <div class="review-grid">
+      <div class="review">
+        <div class="quote">&ldquo;</div>
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <blockquote>The saree arrived in Colombo just in time for my sister's wedding. The silk texture and zari detailing are breathtaking. Customer service over WhatsApp was so attentive!</blockquote>
+        <div class="by">
+          <div><strong>Verified Client</strong><small>Colombo</small></div>
+          <span class="pill-s">Wedding</span>
+        </div>
+      </div>
+      <div class="review">
+        <div class="quote">&ldquo;</div>
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <blockquote>Living in London, it's hard to find authentic Sri Lankan handloom sarees with modern finesse. Isha Vastra delivered internationally with flawless packaging.</blockquote>
+        <div class="by">
+          <div><strong>Verified Client</strong><small>London</small></div>
+          <span class="pill-s">International</span>
+        </div>
+      </div>
+      <div class="review">
+        <div class="quote">&ldquo;</div>
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <blockquote>The pastel drape saree made me feel so graceful at our anniversary gala. Truly elegance in every single pleat. I cannot recommend their salon enough.</blockquote>
+        <div class="by">
+          <div><strong>Verified Client</strong><small>Gala Evening</small></div>
+          <span class="pill-s">Festive</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 7. CONTACT US SECTION ===== -->
+<section class="section contact" id="contact">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div class="contact-left">
+        <div class="eyebrow">Personal Concierge</div>
+        <h2 class="serif">Let's Find Your Perfect Saree.</h2>
+        <h3>We're Here to Help You Choose Something Beautiful.</h3>
+        <p>Have a question about a saree, need help choosing a style for a wedding, or want to know more about custom blouse stitching? We'd love to hear from you. Get in touch with our stylists today.</p>
+
+        <div class="detail-row">
+          <div class="ic">&#9742;</div>
+          <div><small>Call Us</small><a href="tel:+94771234567">+94 77 123 4567</a></div>
+        </div>
+        <div class="detail-row">
+          <div class="ic">&#9993;</div>
+          <div><small>Email</small><a href="mailto:care@ishavastra.lk">care@ishavastra.lk</a></div>
+        </div>
+        <div class="detail-row">
+          <div class="ic">&#9873;</div>
+          <div><small>Atelier</small><span class="v">Colombo, Sri Lanka</span></div>
+        </div>
+
+        <a href="https://wa.me/94771234567" class="btn wa" target="_blank" rel="noopener">Chat on WhatsApp</a>
+      </div>
+
+      <div class="form-card">
+        <h3>Send an Atelier Inquiry</h3>
+        <p class="sub">Our private stylist team will respond within 4 business hours.</p>
+
+        <form id="inquiryForm" novalidate>
+          <div class="field">
+            <label for="name">Your Full Name *</label>
+            <input id="name" name="name" type="text" placeholder="e.g. Radhika Senanayake" required />
+          </div>
+          <div class="field">
+            <label for="email">Email Address *</label>
+            <input id="email" name="email" type="email" placeholder="radhika@example.com" required />
+          </div>
+          <div class="field">
+            <label for="phone">Phone Number *</label>
+            <input id="phone" name="phone" type="tel" placeholder="+94 77 123 4567" required />
+          </div>
+          <button type="submit" class="btn btn-dark" id="submitBtn">Send Inquiry</button>
+        </form>
+        <div id="msg" class="msg" role="status"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="bottom-pad"></div>
+
+<script>
+  // Google Apps Script web app URL
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbywC9XKzDQdwSCczOMU4OYOIs4IxoTZqdlX94ygglA3AvbGoj4-0w-By-8-zVtOh2ftLA/exec";
+
+  const form = document.getElementById("inquiryForm");
+  const submitBtn = document.getElementById("submitBtn");
+  const msg = document.getElementById("msg");
+
+  function showSuccess() {
+    msg.className = "msg ok";
+    msg.textContent = "Thank you! Our stylists will be in touch within 4 business hours.";
+    form.reset();
+    submitBtn.disabled = false;
+    submitBtn.textContent = "Send Inquiry";
+  }
+
+  function showError() {
+    msg.className = "msg err";
+    msg.textContent = "Sorry, something went wrong. Please try again.";
+    submitBtn.disabled = false;
+    submitBtn.textContent = "Send Inquiry";
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+
+    if (!name || !email || !phone) {
+      msg.className = "msg err";
+      msg.textContent = "Please fill in your name, email and phone number.";
+      return;
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Sending...";
+    msg.className = "msg";
+    msg.textContent = "";
+
+    const url = SCRIPT_URL + "?" + new URLSearchParams({ name, email, phone });
+
+    fetch(url, { method: "GET", mode: "no-cors" })
+      .then(() => showSuccess())
+      .catch(() => showError());
+  });
+
+  // Simple filter for featured products
+  document.querySelectorAll(".tab").forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+      tab.classList.add("active");
+      const f = tab.dataset.filter;
+      document.querySelectorAll(".product").forEach(function (p) {
+        p.style.display = (f === "all" || p.dataset.cat === f) ? "" : "none";
+      });
+    });
+  });
+
+  // Wishlist toggle
+  document.querySelectorAll(".wish").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      btn.style.color = btn.style.color === "rgb(192, 57, 43)" ? "" : "#c0392b";
+    });
+  });
+</script>
+</body>
+</html>
